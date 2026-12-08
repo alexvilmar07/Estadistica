@@ -137,7 +137,7 @@ qnorm(p_upper, mean = mu, sd = sigma, lower.tail = FALSE)
 # - a, b: integer discrete bounds
 
 # --- Option A: Binomial Parameters ---
-mu_approx <- n * p
+mu_approx <- n * p #lambda
 sd_approx <- sqrt(n * p * (1 - p))
 
 # --- Option B: Poisson Parameters ---
