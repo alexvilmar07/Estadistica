@@ -45,7 +45,7 @@ c_quantile <- uniroot(function(c) F_prob(c) - p_target,
 c_limit <- uniroot(function(c) integrate(f, lower = a, upper = c)$value - p_target,
                    interval = c(a, upper_bound))$root
 
-# 7. Plot f(x) or F(x)
+# 7. Plot (represent) f(x) or F(x)
 curve(f(x), from = lower_bound - 0.5, to = upper_bound + 0.5, col = "blue", lwd = 2)
 
 
