@@ -1,105 +1,108 @@
-
 ###########################################################
-# 1. ENUNCIADO: "ENCUENTRA EL ESPACIO MUESTRAL"
-#              "DETERMINA EL NUMERO DE ELEMENTOS"
+# 1. QUESTION: "FIND THE SAMPLE SPACE"
+#              "DETERMINE THE NUMBER OF ELEMENTS"
 ############################################################
 
-# Numero de monedas que se lanzan:
-n_monedas <- CAMBIAR
+# Number of coins being tossed:
+n_coins <- CHANGE
 
-# Generar el espacio muestral de lanzamientos de monedas:
-argumentos <- rep(list(c("Cara", "Cruz")), n_monedas)
-names(argumentos) <- paste0("Moneda", seq_len(n_monedas))
-espacio_muestral <- do.call(expand.grid, argumentos)
+# Generate the sample space of coin tosses:
+arguments <- rep(list(c("Heads", "Tails")), n_coins)
+names(arguments) <- paste0("Coin", seq_len(n_coins))
+sample_space <- do.call(expand.grid, arguments)
 
-# Mostrar el espacio muestral:
-espacio_muestral
+# Display the sample space:
+sample_space
 
-# Numero de elementos del espacio muestral:
-nrow(espacio_muestral)
+# Number of elements in the sample space:
+nrow(sample_space)
 
 
 ############################################################
-# 2. ENUNCIADO: "DETERMINA LA DISTRIBUCION DE PROBABILIDAD
-#              DE X = NUMERO DE CARAS"
+# 2. QUESTION: "DETERMINE THE PROBABILITY DISTRIBUTION
+#              OF X = NUMBER OF HEADS"
 ############################################################
 
-# Contar el numero de caras en cada resultado:
-X <- rowSums(espacio_muestral == "Cara")
+# Count the number of heads in each outcome:
+X <- rowSums(sample_space == "Heads")
 
-# Valores posibles de X:
-valores_X <- 0:n_monedas
+# Possible values of X:
+values_X <- 0:n_coins
 
-# Probabilidad de cada valor de X:
-frecuencias <- table(factor(X, levels = valores_X))
-probabilidades <- as.numeric(frecuencias) / nrow(espacio_muestral)
+# Probability of each value of X:
+frequencies <- table(factor(X, levels = values_X))
+probabilities <- as.numeric(frequencies) / nrow(sample_space)
 
-# Tabla de distribucion:
+# Distribution table:
 data.frame(
-  X = valores_X,
-  Probabilidad = probabilidades,
-  Acumulada = cumsum(probabilidades)
+  X = values_X,
+  Probability = probabilities,
+  Cumulative = cumsum(probabilities)
 )
 
+#Get probabilities based of the table
+#P (X = CHANGE):
+
+table$Probability[table$X == CHANGE]
+#P (X <= CHANGE)
+table$Acummulated[table$X == CHANGE]
 
 ############################################################
-# 3. ENUNCIADO: "CALCULA LA ESPERANZA MATEMATICA"
-#               "CALCULA E(X)"
+# 3. QUESTION: "CALCULATE THE MATHEMATICAL EXPECTATION"
+#              "CALCULATE E(X)"
 ############################################################
 
-# Introducir valores posibles y sus probabilidades:
-valores <- c(CAMBIAR)
-probabilidades <- c(CAMBIAR)
+# Enter the possible values and their probabilities:
+values <- c(CHANGE)
+probabilities <- c(CHANGE)
 
-# Esperanza matematica:
-sum(valores * probabilidades)
+# Mathematical expectation:
+sum(values * probabilities)
 
 
 ############################################################
-# 4. ENUNCIADO: "DADA LA FUNCION DE DISTRIBUCION F(X),
-#                CALCULA P(A), P(B) O P(C)"
+# 4. QUESTION: "GIVEN THE CUMULATIVE DISTRIBUTION FUNCTION
+#               F(X), CALCULATE P(A), P(B) OR P(C)"
 #
-# Introducir:
-# valores = puntos donde F(x) tiene saltos.
-# F_valores = valor acumulado de F en cada punto de salto.
-############################################################
 
-valores <- c(CAMBIAR)
-F_valores <- c(CAMBIAR)
-
-# Obtener las probabilidades puntuales a partir de los saltos de F:
-probabilidades <- diff(c(0, F_valores))
+# (To define discrete functions){
+# values <- c(0, 2, 3)
+# F_values <- c(1/9, 4/9, 1) # 0 is not included
+# probabilities1 <- diff(c(0, F_values))}
 
 # P(a < X < b):
-a <- CAMBIAR
-b <- CAMBIAR
-sum(probabilidades[valores > a & valores < b])
+a <- CHANGE
+b <- CHANGE
+sum(probabilities[values > a & values < b])
 
 # P(a <= X < b):
-sum(probabilidades[valores >= a & valores < b])
+sum(probabilities[values >= a & values < b])
 
 # P(a <= X <= b):
-sum(probabilidades[valores >= a & valores <= b])
+sum(probabilities[values >= a & values <= b])
 
 
 ############################################################
-# 5. ENUNCIADO: "CALCULA LA PROBABILIDAD DE QUE LA CENTRAL
-#              ESTE COMPLETAMENTE OCUPADA"
+# 5. QUESTION: "CALCULATE THE PROBABILITY THAT THE SERVICE
+#               CENTER IS AT FULL CAPACITY"
 #
-# Poisson: X = numero de solicitudes.
-# Completamente ocupada si las solicitudes son >= capacidad.
+# Poisson: X = number of requests.
+# At full capacity if requests >= capacity.
 ############################################################
 
-# Media de solicitudes por intervalo:
-lambda <- CAMBIAR
+# Mean number of requests per interval:
+lambda = n * p
 
-# Capacidad maxima:
-capacidad <- CAMBIAR
+# Maximum capacity:
+capacity <- CHANGE
 
-# P(X >= capacidad):
-1 - ppois(capacidad - 1, lambda = lambda)
+#P(X = capacity):
+  dpois(capacity, lambda = lambdaN)
+
+# P(X >= capacity):
+1 - ppois(capacity - 1, lambda = lambda)
 
 
 ############################################################
-# FIN DEL FORMULARIO DISCRETO
+# END OF THE DISCRETE PROBABILITY CHEAT SHEET
 ############################################################
