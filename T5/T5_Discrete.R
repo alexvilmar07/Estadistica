@@ -66,9 +66,9 @@ sum(values * probabilities)
 #
 
 # (To define discrete functions){
-# values <- c(0, 2, 3)
-# F_values <- c(1/9, 4/9, 1) # 0 is not included
-# probabilities1 <- diff(c(0, F_values))}
+ values <- c(0, 2, 3) #values of x (x < 0... x <= 2,)
+ F_values <- c(1/9, 4/9, 1) # expressions (0 is not included)
+ probabilities <- diff(c(0, F_values)) 
 
 # P(a < X < b):
 a <- CHANGE

@@ -33,7 +33,12 @@ F_prob <- function(x_val) {
   integrate(f, lower = lower_bound, upper = x_val)$value
 }
 
-# 4. Interval Probability: P(a <= X <= b)
+# 4.1 Probability P(X < a) = P(X <= a)
+P <- F(a) # P(X < a)
+P <- 1 - F(a) #P(X > a)
+
+
+# 4.2 Interval Probability: P(a <= X <= b)
 P_interval <- integrate(f, lower = a, upper = b)$value
 # Or if F(x) is already known: F(b) - F(a)
 
